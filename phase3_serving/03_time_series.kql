@@ -1,0 +1,4 @@
+Electronics
+| where timestamp_origin == "synthetic_seed_42"
+| summarize RecordVolume=count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc

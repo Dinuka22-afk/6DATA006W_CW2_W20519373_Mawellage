@@ -1,0 +1,4 @@
+Electronics
+| where summary_context has_any ("Samsung", "Apple", "Laptop")
+| project record_id, product_id, category, summary_context
+| take 30

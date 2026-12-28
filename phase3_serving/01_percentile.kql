@@ -1,0 +1,5 @@
+Electronics
+| where isnotnull(primary_metric) and isnotnull(secondary_metric)
+| summarize P95Price=percentile(primary_metric, 95), MeanSatisfaction=avg(secondary_metric) by category
+| project category, P95Price, MeanSatisfaction
+| order by category asc

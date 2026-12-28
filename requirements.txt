@@ -1,0 +1,15 @@
+pyspark==3.5.5
+delta-spark==3.3.2
+pandas>=2.2,<3
+pyarrow>=16,<21
+azure-eventhub>=5.13,<6
+azure-functions>=1.21,<2
+azure-cosmos>=4.9,<5
+azure-identity>=1.19,<2
+azure-ai-ml>=1.24,<2
+azure-ai-contentsafety>=1.0,<2
+openai>=1.68,<3
+scikit-learn>=1.5,<2
+streamlit>=1.42,<2
+ruff>=0.11,<1
+kaggle>=1.7,<2

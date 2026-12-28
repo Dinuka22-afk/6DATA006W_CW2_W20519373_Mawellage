@@ -1,0 +1,14 @@
+name: Evaluate implementation
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ruff pandas scikit-learn
+      - run: ruff check --select E9,F63,F7,F82 .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q phase1_lakehouse phase2_streaming phase3_serving phase4_mlops
