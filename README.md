@@ -1,4 +1,4 @@
-# GlobalMart Omnichannel Intelligence Platform
+﻿# GlobalMart Omnichannel Intelligence Platform
 
 Module: 6DATA006W.1 Big Data Analytics, Coursework 2
 
@@ -12,7 +12,19 @@ Track: ODD, Consumer Electronics Sales & Purchase Intention
 Publisher: rabieelkharoua  
 Source: https://www.kaggle.com/datasets/rabieelkharoua/consumer-electronics-sales-dataset
 
-The original dataset has not yet been downloaded for this repository. Native file names, exact record counts, version, licence and access date are recorded by `phase1_lakehouse/prepare.py` in `data/derived/manifest.json` after the source is obtained and checked against the publisher listing. The original files remain unchanged under `data/raw/`. The manifest includes the native headers and SHA-256 file hashes.
+The dataset was downloaded and accessed on 23 December 2026.
+
+- Native file: consumer_electronics_sales_data.csv
+- Original records: 9,000
+- Dataset version: 1
+- Licence: CC BY 4.0
+- Native columns: ProductID, ProductCategory, ProductBrand, ProductPrice, CustomerAge, CustomerGender, PurchaseFrequency, CustomerSatisfaction, PurchaseIntent.
+- Source provenance and SHA-256 checksum are recorded in data/derived/manifest.json.
+- Original files are retained locally under data/raw/ and excluded from Git.
+
+Reproducible download:
+
+    kaggle datasets download -d rabieelkharoua/consumer-electronics-sales-dataset --unzip -p data/raw
 
 | Standard field | Source and transformation |
 |---|---|
@@ -51,12 +63,31 @@ Main entry points:
 - `python -m streamlit run phase3_serving/app.py`
 - `python -m phase4_mlops.prepare_ml`
 - `python -m phase4_mlops.submit_automl`
-- `python -m phase4_mlops.llm_inference`
+- `python -m phase4_mlops.llm_inference --allow-peers`
 - `python -m phase4_mlops.safety`
 - `python -m unittest discover -s tests -v`
 
-The separate execution guide specifies the parameters, Azure resources and evidence collection procedure.
+See [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) for reproducible execution commands, configuration requirements and evidence collection.
 
 ## Verification status
 
-The repository contains implementation source and automated contract tests. No cloud deployment, source dataset ingestion, RU measurement, AutoML result or live dashboard result is represented as completed. The demonstration video is not yet recorded.
+- Phase 1: 9,000 Bronze, Silver and Gold records; zero rejected records; 500 synthetic SCD Type 2 changes verified.
+- Phase 2: 300 simulated events sent successfully, zero failed sends, and 39 Stream Analytics aggregate output events. Blob-triggered Function execution and alert logs verified.
+- Phase 3: 1,000 successful Cosmos DB upserts and three-way RU benchmarks verified. ADX contains 9,000 records, all three KQL queries executed successfully, and the Streamlit dashboard was verified with Gold Parquet.
+- Phase 4: AutoML classification completed with LightGBM as the champion model. Validation weighted AUC was approximately 0.95306. Structured GPT-4.1-mini inference and eight Content Safety tests were executed.
+- CI: GitHub Actions workflow passed.
+- Evidence: Original screenshots and execution logs are retained separately for the technical report.
+
+## Demonstration video
+
+Pending recording. The final 2-3 minute demonstration link will be added before submission.
+
+## Known limitations
+
+- Event timestamps, shopping events and price-change history are synthetic.
+- The LLM sample contains one selected-product record and nine labelled category peers because product identifiers are unique in the source dataset.
+- Content Safety blocked three of four adversarial tests and allowed all four benign tests.
+- Cosmos DB contains a subset of 1,000 upserted records, while ADX and Gold contain all 9,000 records.
+- Azure resources are managed to minimise unnecessary cloud costs.
+
+
